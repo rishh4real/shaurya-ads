@@ -88,7 +88,7 @@
       <nav aria-label="Sections"><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#contact">CONTACT</a></nav>
     </header>
     <div class="bottom"><button class="sound-toggle" type="button" aria-pressed="false">♫ PLAY THE VIBE</button><a href="https://shauryaai.vercel.app/">SHAURYAA.AI</a></div>
-    <audio id="studio-music" src="assets/studio-groove.mp3" preload="none" loop></audio>
+    <audio id="studio-music" src="assets/studio-groove.mp3" preload="auto" autoplay loop></audio>
   </main>
   <section class="visuals" aria-label="Shaurya Ads brand visuals">
     <img loading="lazy" decoding="async" src="assets/shirt-sa.webp" alt="Shaurya Ads logo on a cream T-shirt">
@@ -163,6 +163,7 @@
     const music = document.getElementById('studio-music');
     const soundToggle = document.querySelector('.sound-toggle');
     music.volume = 0.35;
+    music.play().catch(() => { soundToggle.textContent = '♫ PLAY THE VIBE'; });
     soundToggle.addEventListener('click', async () => {
       if (music.paused) {
         try { await music.play(); } catch { soundToggle.textContent = '♫ AUDIO UNAVAILABLE'; }
