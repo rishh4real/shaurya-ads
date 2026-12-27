@@ -164,8 +164,17 @@
     const music = document.getElementById('studio-music');
     const soundToggle = document.querySelector('.sound-toggle');
     music.volume = 0.35;
-    music.play().catch(() => { soundToggle.textContent = '♫ PLAY THE VIBE'; });
+    let awaitingFirstInteraction = true;
+    const startMusic = () => music.play().then(() => { awaitingFirstInteraction = false; }).catch(() => {});
+    startMusic();
+    const startOnInteraction = event => {
+      if (!awaitingFirstInteraction || soundToggle.contains(event.target)) return;
+      startMusic();
+    };
+    document.addEventListener('pointerdown', startOnInteraction, { passive: true });
+    document.addEventListener('keydown', startOnInteraction);
     soundToggle.addEventListener('click', async () => {
+      awaitingFirstInteraction = false;
       if (music.paused) {
         try { await music.play(); } catch { soundToggle.textContent = '♫ AUDIO UNAVAILABLE'; }
       } else { music.pause(); }
