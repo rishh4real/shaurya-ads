@@ -13,7 +13,11 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; background: #0932ef; }
     .hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; color: #fff1d4; font-family: Arial, sans-serif; font-weight: 700; }
-    .hero img { display: block; width: 100%; height: 100svh; object-fit: contain; }
+    .hero-art { position: relative; width: min(100%, 177.5svh); aspect-ratio: 1800 / 1014; }
+    .hero img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .hero-tagline { position: absolute; left: 68.4%; top: 53%; transform: translate(-50%, -50%) rotate(-90deg); white-space: nowrap; color: #fff1d4; font-size: clamp(4px, .65vw, 12px); letter-spacing: .06em; }
+    .sound-toggle { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+    .sound-toggle:hover, .sound-toggle:focus-visible { text-decoration: underline; }
     .top, .bottom { position: absolute; left: 3%; right: 3%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
     .top { top: 4%; font-size: clamp(.75rem, 1.55vw, 1.55rem); }
     .bottom { bottom: 5%; font-size: clamp(.75rem, 1.5vw, 1.5rem); }
@@ -64,6 +68,7 @@
     .contact-links a { display: flex; align-items: center; gap: 1rem; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
     .contact-links a:hover, .contact-links a:focus-visible { text-decoration: underline; }
     .contact-links svg { width: 2rem; height: 2rem; flex: 0 0 2rem; fill: currentColor; }
+    .bye-art img { display: block; width: 100%; height: auto; }
     @media (max-width: 600px) { .contact-links { grid-template-columns: 1fr; gap: 1.3rem; } }
     .melting { position: absolute; inset: 0; pointer-events: none; }
     .glint { position: absolute; left: var(--x); top: var(--y); width: clamp(20px, 6vw, 95px); aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, #fffbe4bb 0%, #fff5c455 14%, transparent 65%); mix-blend-mode: screen; animation: shimmer 4.5s ease-in-out infinite; animation-delay: var(--delay); }
@@ -77,12 +82,13 @@
 </head>
 <body>
   <main class="hero">
-    <img src="assets/hero.webp" alt="Shaurya Ads, illustrated with a smiling megaphone, a starburst and a pen nib.">
+    <div class="hero-art"><img src="assets/hero.webp" alt="Shaurya Ads, illustrated with a smiling megaphone, a starburst and a pen nib."><span class="hero-tagline">DESIGN. SOCIAL. CREATIVE.</span></div>
     <header class="top">
       <span>INDEPENDENT CREATIVE STUDIO</span>
       <nav aria-label="Sections"><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#contact">CONTACT</a></nav>
     </header>
-    <div class="bottom"><span>DESIGN. SOCIAL. CREATIVE.</span><a href="https://shauryaai.vercel.app/">SHAURYAA.AI</a></div>
+    <div class="bottom"><button class="sound-toggle" type="button" aria-pressed="false">♫ PLAY THE VIBE</button><a href="https://shauryaai.vercel.app/">SHAURYAA.AI</a></div>
+    <audio id="studio-music" src="assets/studio-groove.mp3" preload="none" loop></audio>
   </main>
   <section class="visuals" aria-label="Shaurya Ads brand visuals">
     <img loading="lazy" decoding="async" src="assets/shirt-sa.webp" alt="Shaurya Ads logo on a cream T-shirt">
@@ -152,7 +158,18 @@
       </div>
     </div>
   </section>
+  <section class="bye-art" aria-label="Goodbye from Shaurya Ads"><img src="assets/bye.webp" alt="Bye! A playful face beside a laptop showing Shaurya's story." width="1800" height="1013" loading="lazy" decoding="async"></section>
   <script>
+    const music = document.getElementById('studio-music');
+    const soundToggle = document.querySelector('.sound-toggle');
+    music.volume = 0.35;
+    soundToggle.addEventListener('click', async () => {
+      if (music.paused) {
+        try { await music.play(); } catch { soundToggle.textContent = '♫ AUDIO UNAVAILABLE'; }
+      } else { music.pause(); }
+    });
+    music.addEventListener('play', () => { soundToggle.textContent = '♫ MUTE THE VIBE'; soundToggle.setAttribute('aria-pressed', 'true'); });
+    music.addEventListener('pause', () => { soundToggle.textContent = '♫ PLAY THE VIBE'; soundToggle.setAttribute('aria-pressed', 'false'); });
   </script>
 </body>
 </html>
