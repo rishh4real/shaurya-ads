@@ -59,6 +59,12 @@
     .services li::before { content: counter(service, decimal-leading-zero) '.'; color: #0932ef; opacity: .6; font-family: 'Shrikhand', Georgia, serif; font-size: 1.25em; flex: 0 0 2.6rem; }
     @media (max-width: 700px) { .services ol { gap: 1.3rem; } }
     @media (max-width: 420px) { .services ol { grid-template-columns: 1fr; } }
+    .contact::before { content: 'CONTACT'; }
+    .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 4rem; margin-top: 2.5rem; }
+    .contact-links a { display: flex; align-items: center; gap: 1rem; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+    .contact-links a:hover, .contact-links a:focus-visible { text-decoration: underline; }
+    .contact-links svg { width: 2rem; height: 2rem; flex: 0 0 2rem; fill: currentColor; }
+    @media (max-width: 600px) { .contact-links { grid-template-columns: 1fr; gap: 1.3rem; } }
     .melting { position: absolute; inset: 0; pointer-events: none; }
     .glint { position: absolute; left: var(--x); top: var(--y); width: clamp(20px, 6vw, 95px); aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, #fffbe4bb 0%, #fff5c455 14%, transparent 65%); mix-blend-mode: screen; animation: shimmer 4.5s ease-in-out infinite; animation-delay: var(--delay); }
     @keyframes shimmer { 0%, 100% { opacity: .1; scale: .7; } 50% { opacity: .85; scale: 1.3; } }
@@ -74,7 +80,7 @@
     <img src="assets/hero.webp" alt="Shaurya Ads, illustrated with a smiling megaphone, a starburst and a pen nib.">
     <header class="top">
       <span>INDEPENDENT CREATIVE STUDIO</span>
-      <nav aria-label="Sections"><a href="#about">ABOUT</a><a href="#work">WORK</a><span>CONTACT</span></nav>
+      <nav aria-label="Sections"><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#contact">CONTACT</a></nav>
     </header>
     <div class="bottom"><span>DESIGN. SOCIAL. CREATIVE.</span><a href="https://shauryaai.vercel.app/">SHAURYAA.AI</a></div>
   </main>
@@ -134,6 +140,17 @@
     </div>
     <div class="work-controls"><button type="button" aria-label="Previous projects" onclick="document.querySelector('.work-grid').scrollBy({left:-document.querySelector('.work-card').offsetWidth-32,behavior:'smooth'})">←</button><button type="button" aria-label="Next projects" onclick="document.querySelector('.work-grid').scrollBy({left:document.querySelector('.work-card').offsetWidth+32,behavior:'smooth'})">→</button></div>
     <p style="text-align:center; margin:4rem 0 0; font-size:clamp(1.1rem,2vw,1.6rem)">Want to see more projects? Visit <a href="https://www.instagram.com/shauryaa.ai/" style="color:inherit">@shauryaa.ai on Instagram ↗</a> and don't forget to follow us <img class="cartoon-face" src="assets/cartoon-face.webp" alt="" width="256" height="171" loading="lazy" decoding="async"><br><small>All our projects are being updated regularly on Instagram.</small></p>
+  </section>
+  <section class="services contact" id="contact">
+    <div class="services-inner">
+      <h2><span class="about-highlight">Contact</span> — Let's make something together.</h2>
+      <div class="contact-links">
+        <a href="https://wa.me/917018293100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.37A9.94 9.94 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.12-1.12l-.3-.18-3.08.81.82-3-.2-.31a8.17 8.17 0 1 1 6.88 3.8Zm4.48-6.1c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23a7.52 7.52 0 0 1-1.38-1.72c-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.44-.06-.13-.57-1.37-.78-1.88-.2-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.71 4.3 3.8.6.26 1.06.42 1.42.53.6.19 1.14.16 1.57.1.48-.08 1.47-.6 1.68-1.17.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.3Z"/></svg><span>WhatsApp<br>+91 70182 93100</span></a>
+        <a href="https://www.instagram.com/shauryaa.ai/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/></svg><span>Instagram<br>@shauryaa.ai</span></a>
+        <a href="https://www.linkedin.com/in/shaurya-sharma-72ab8b376/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.96V9.2h2.97v9.55ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.3 10.85h-2.96V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.78 1.21-1.78 2.46v4.73H9.5V9.2h2.84v1.3h.04c.4-.75 1.36-1.54 2.8-1.54 3 0 3.57 1.97 3.57 4.53v5.26Z"/></svg><span>LinkedIn<br>Shaurya Sharma</span></a>
+        <a href="mailto:rishh4work@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm9 8L3.4 6h17.2L12 12ZM3 18h18V8.16l-8.43 5.88a1 1 0 0 1-1.14 0L3 8.16V18Z"/></svg><span>Email<br>rishh4work@gmail.com</span></a>
+      </div>
+    </div>
   </section>
   <script>
   </script>
