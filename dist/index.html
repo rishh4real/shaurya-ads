@@ -18,6 +18,9 @@
     .hero-tagline { position: absolute; left: 68.4%; top: 53%; transform: translate(-50%, -50%); white-space: nowrap; color: #091743; background: #c7f235; padding: .3em .5em; font-size: clamp(5.75px, .92vw, 16.1px); letter-spacing: .06em; }
     .sound-toggle { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
     .sound-toggle:hover, .sound-toggle:focus-visible { text-decoration: underline; }
+    .project-overlay { position: fixed; inset: 0; z-index: 50; width: 100%; height: 100%; border: 0; background: #fff1d4; }
+    .project-sound-toggle { position: fixed; right: 1rem; bottom: 1rem; z-index: 51; border: 0; border-radius: .2rem; background: #0932ef; color: #fff1d4; padding: .7rem .9rem; font: 700 .75rem Arial, sans-serif; cursor: pointer; }
+    @media (max-width: 600px) { .project-sound-toggle { display: none; } }
     .top, .bottom { position: absolute; left: 3%; right: 3%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
     .top { top: 4%; font-size: clamp(.75rem, 1.55vw, 1.55rem); }
     .bottom { bottom: 5%; font-size: clamp(.75rem, 1.5vw, 1.5rem); }
@@ -167,6 +170,18 @@
   </section>
   <section class="bye-art" aria-label="Goodbye from Shaurya Ads"><img src="assets/bye.webp" alt="Bye! A playful face beside a laptop showing Shaurya's story." width="1800" height="1013" loading="lazy" decoding="async"></section>
   <script>
+    const initialSection = location.hash.slice(1);
+    if (initialSection) {
+      requestAnimationFrame(() => document.getElementById(initialSection)?.scrollIntoView());
+    }
+    if (location.hash || location.pathname.endsWith('/index.html')) history.replaceState(history.state, '', '/');
+    document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+      const section = document.getElementById(link.hash.slice(1));
+      if (!section || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      section.scrollIntoView();
+      history.replaceState(history.state, '', '/');
+    }));
     const music = document.getElementById('studio-music');
     const soundToggle = document.querySelector('.sound-toggle');
     music.volume = 0.35;
@@ -187,6 +202,52 @@
     });
     music.addEventListener('play', () => { soundToggle.textContent = '♫ MUTE THE VIBE'; soundToggle.setAttribute('aria-pressed', 'true'); });
     music.addEventListener('pause', () => { soundToggle.textContent = '♫ PLAY THE VIBE'; soundToggle.setAttribute('aria-pressed', 'false'); });
+    let projectOverlay = null;
+    let projectSoundToggle = null;
+    const syncProjectSound = () => {
+      if (!projectSoundToggle) return;
+      projectSoundToggle.textContent = music.paused ? '♫ PLAY THE VIBE' : '♫ MUTE THE VIBE';
+      projectSoundToggle.setAttribute('aria-pressed', String(!music.paused));
+    };
+    music.addEventListener('play', syncProjectSound);
+    music.addEventListener('pause', syncProjectSound);
+    function showProject(url) {
+      if (!projectOverlay) {
+        projectOverlay = document.createElement('iframe');
+        projectOverlay.className = 'project-overlay';
+        projectOverlay.title = 'Featured project';
+        document.body.appendChild(projectOverlay);
+        projectSoundToggle = document.createElement('button');
+        projectSoundToggle.className = 'project-sound-toggle';
+        projectSoundToggle.type = 'button';
+        projectSoundToggle.addEventListener('click', () => soundToggle.click());
+        document.body.appendChild(projectSoundToggle);
+        document.body.style.overflow = 'hidden';
+      }
+      projectOverlay.src = url;
+      syncProjectSound();
+    }
+    function closeProject() {
+      if (!projectOverlay) return;
+      projectOverlay.remove();
+      projectSoundToggle.remove();
+      projectOverlay = null;
+      projectSoundToggle = null;
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.work-card').forEach(link => link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState({ project: link.getAttribute('href') }, '', link.href);
+      showProject(link.getAttribute('href'));
+    }));
+    window.addEventListener('popstate', event => {
+      if (event.state && event.state.project) showProject(event.state.project);
+      else closeProject();
+    });
+    window.addEventListener('message', event => {
+      if (event.origin === location.origin && projectOverlay && event.source === projectOverlay.contentWindow && event.data === 'close-project') history.back();
+    });
   </script>
 </body>
 </html>
