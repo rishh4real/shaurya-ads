@@ -40,6 +40,7 @@
     .phone img { display: block; width: 100%; height: auto; }
     .work { background: #fff1d4; color: #091743; padding: clamp(3rem, 7vw, 7rem) 5%; font-family: Arial, sans-serif; }
     .work h2 { margin: 0 0 3rem; text-align: center; font: 400 clamp(3rem, 7vw, 7rem)/1.1 'Shrikhand', Georgia, serif; color: #0932ef; }
+    .cartoon-face { display: inline-block; width: 2.8em; height: auto; vertical-align: middle; margin-left: .15em; }
     .work-grid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2rem) / 2); gap: 2rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .work-card { scroll-snap-align: start; }
     .work-controls { display: flex; justify-content: space-between; margin-top: 2rem; }
@@ -132,33 +133,9 @@
       <a class="work-card" href="project.html?p=layered"><img loading="lazy" decoding="async" src="assets/layered/cover.webp" alt="LAYERED sandwich artwork"><span class="work-label"><span>05</span><span>LAYERED</span></span></a>
     </div>
     <div class="work-controls"><button type="button" aria-label="Previous projects" onclick="document.querySelector('.work-grid').scrollBy({left:-document.querySelector('.work-card').offsetWidth-32,behavior:'smooth'})">←</button><button type="button" aria-label="Next projects" onclick="document.querySelector('.work-grid').scrollBy({left:document.querySelector('.work-card').offsetWidth+32,behavior:'smooth'})">→</button></div>
-    <p style="text-align:center; margin:4rem 0 0; font-size:clamp(1.1rem,2vw,1.6rem)">Want to see more? Visit <a href="https://shauryaai.vercel.app/" style="color:inherit">Shauryaa.ai ↗</a><br><small>Don't forget to <a href="https://www.instagram.com/shauryaa.ai/" style="color:inherit">follow us on Instagram</a> 😝</small></p>
+    <p style="text-align:center; margin:4rem 0 0; font-size:clamp(1.1rem,2vw,1.6rem)">Want to see more? Visit <a href="https://shauryaai.vercel.app/" style="color:inherit">Shauryaa.ai ↗</a><br><small>Don't forget to <a href="https://www.instagram.com/shauryaa.ai/" style="color:inherit">follow us on Instagram</a> <img class="cartoon-face" src="assets/cartoon-face.webp" alt="" width="256" height="171" loading="lazy" decoding="async"></small></p>
   </section>
   <script>
-    const workGrid = document.querySelector('.work-grid');
-    const workSection = document.querySelector('.work');
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    setInterval(() => {
-      if (reducedMotion.matches || document.hidden || workSection.matches(':hover') || workSection.contains(document.activeElement)) return;
-      const maxScroll = workGrid.scrollWidth - workGrid.clientWidth;
-      if (maxScroll <= 0) return;
-      workGrid.scrollTo({ left: workGrid.scrollLeft >= maxScroll - 2 ? 0 : Math.min(maxScroll, workGrid.scrollLeft + workGrid.querySelector('.work-card').offsetWidth + 32), behavior: 'smooth' });
-    }, 2000);
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let lastSpark = 0;
-      window.addEventListener('pointermove', event => {
-        if (performance.now() - lastSpark < 90) return;
-        lastSpark = performance.now();
-        const spark = document.createElement('span');
-        spark.className = 'cursor-spark';
-        spark.setAttribute('aria-hidden', 'true');
-        spark.textContent = '✦';
-        spark.style.left = event.clientX + 'px';
-        spark.style.top = event.clientY + 'px';
-        document.body.appendChild(spark);
-        spark.addEventListener('animationend', () => spark.remove(), { once: true });
-      });
-    }
   </script>
 </body>
 </html>
