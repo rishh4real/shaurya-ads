@@ -171,6 +171,36 @@
   </section>
   <section class="bye-art" aria-label="Goodbye from Shaurya Ads"><img src="assets/bye.webp" alt="Bye! A playful face beside a laptop showing Shaurya's story." width="1800" height="1013" loading="lazy" decoding="async"></section>
   <script>
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !motionPreference.matches) {
+      let lastSpark = 0;
+      window.addEventListener('pointermove', event => {
+        if (performance.now() - lastSpark < 100) return;
+        lastSpark = performance.now();
+        const spark = document.createElement('span');
+        spark.className = 'cursor-spark';
+        spark.setAttribute('aria-hidden', 'true');
+        spark.textContent = '✦';
+        spark.style.left = event.clientX + 'px';
+        spark.style.top = event.clientY + 'px';
+        document.body.appendChild(spark);
+        spark.addEventListener('animationend', () => spark.remove(), { once: true });
+      }, { passive: true });
+    }
+    const workGrid = document.querySelector('.work-grid');
+    const workSection = document.querySelector('.work');
+    let workVisible = false;
+    let lastWorkInteraction = 0;
+    new IntersectionObserver(entries => { workVisible = entries[0].isIntersecting; }, { threshold: 0.15 }).observe(workSection);
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(type => workGrid.addEventListener(type, () => { lastWorkInteraction = Date.now(); }, { passive: true }));
+    setInterval(() => {
+      if (!workVisible || document.hidden || motionPreference.matches || document.querySelector('.project-overlay') || workGrid.contains(document.activeElement) || Date.now() - lastWorkInteraction < 5000) return;
+      const max = workGrid.scrollWidth - workGrid.clientWidth;
+      if (max <= 0) return;
+      const gap = parseFloat(getComputedStyle(workGrid).columnGap) || 0;
+      const step = workGrid.querySelector('.work-card').offsetWidth + gap;
+      workGrid.scrollTo({ left: workGrid.scrollLeft >= max - 2 ? 0 : Math.min(max, workGrid.scrollLeft + step), behavior: 'smooth' });
+    }, 3500);
     const initialSection = location.hash.slice(1);
     if (initialSection) {
       requestAnimationFrame(() => document.getElementById(initialSection)?.scrollIntoView());
